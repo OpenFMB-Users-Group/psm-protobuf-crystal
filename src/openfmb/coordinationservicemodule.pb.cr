@@ -14,7 +14,7 @@ enum CoordinationServiceModeKind
   CoordinationServiceModeKindStop = 5
 end
 
-struct Optional_CoordinationServiceModeKind
+struct OptionalCoordinationServiceModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -22,7 +22,7 @@ struct Optional_CoordinationServiceModeKind
   end
 end
 
-struct ENG_CoordinationServiceModeKind
+struct ENGCoordinationServiceModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
