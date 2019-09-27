@@ -1111,7 +1111,7 @@ struct SwitchControlScheduleFSCH
   end
 end
 
-struct StateKind
+struct OptionalStateKind
   include Protobuf::Message
   
   contract_of "proto3" do
