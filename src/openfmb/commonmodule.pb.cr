@@ -533,7 +533,7 @@ struct OptionalScheduleParameterKind
   end
 end
 
-struct ENG_ScheduleParameter
+struct ENGScheduleParameter
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -672,7 +672,7 @@ struct OptionalCalcMethodKind
   end
 end
 
-struct ENG_CalcMethodKind
+struct ENGCalcMethodKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -688,7 +688,7 @@ struct OptionalGridConnectModeKind
   end
 end
 
-struct ENG_GridConnectModeKind
+struct ENGGridConnectModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -705,7 +705,7 @@ struct OptionalPFSignKind
   end
 end
 
-struct ENG_PFSignKind
+struct ENGPFSignKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -721,7 +721,7 @@ struct OptionalBehaviourModeKind
   end
 end
 
-struct ENS_BehaviourModeKind
+struct ENSBehaviourModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -739,7 +739,7 @@ struct OptionalDERGeneratorStateKind
   end
 end
 
-struct ENS_DERGeneratorStateKind
+struct ENSDERGeneratorStateKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -757,7 +757,7 @@ struct OptionalDynamicTestKind
   end
 end
 
-struct ENS_DynamicTestKind
+struct ENSDynamicTestKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -767,7 +767,7 @@ struct ENS_DynamicTestKind
   end
 end
 
-struct ENS_GridConnectModeKind
+struct ENSGridConnectModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -784,7 +784,7 @@ struct OptionalHealthKind
   end
 end
 
-struct ENS_HealthKind
+struct ENSHealthKind
   include Protobuf::Message
   
   contract_of "proto3" do
