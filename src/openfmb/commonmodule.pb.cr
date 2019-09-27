@@ -233,7 +233,7 @@ struct ACDCTerminal
   end
 end
 
-struct Optional_UnitSymbolKind
+struct OptionalUnitSymbolKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -241,7 +241,7 @@ struct Optional_UnitSymbolKind
   end
 end
 
-struct Optional_UnitMultiplierKind
+struct OptionalUnitMultiplierKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -259,7 +259,7 @@ struct ActivePower
   end
 end
 
-struct Optional_PhaseCodeKind
+struct OptionalPhaseCodeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -276,7 +276,7 @@ struct AnalogueValue
   end
 end
 
-struct Optional_ValidityKind
+struct OptionalValidityKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -299,7 +299,7 @@ struct DetailQual
   end
 end
 
-struct Optional_SourceKind
+struct OptionalSourceKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -319,7 +319,7 @@ struct Quality
   end
 end
 
-struct Optional_TimeAccuracyKind
+struct OptionalTimeAccuracyKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -525,7 +525,7 @@ struct ControlTimestamp
   end
 end
 
-struct Optional_ScheduleParameterKind
+struct OptionalScheduleParameterKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -664,7 +664,7 @@ struct EnergyConsumer
   end
 end
 
-struct Optional_CalcMethodKind
+struct OptionalCalcMethodKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -680,7 +680,7 @@ struct ENG_CalcMethodKind
   end
 end
 
-struct Optional_GridConnectModeKind
+struct OptionalGridConnectModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -697,7 +697,7 @@ struct ENG_GridConnectModeKind
   end
 end
 
-struct Optional_PFSignKind
+struct OptionalPFSignKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -713,7 +713,7 @@ struct ENG_PFSignKind
   end
 end
 
-struct Optional_BehaviourModeKind
+struct OptionalBehaviourModeKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -731,7 +731,7 @@ struct ENS_BehaviourModeKind
   end
 end
 
-struct Optional_DERGeneratorStateKind
+struct OptionalDERGeneratorStateKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -749,7 +749,7 @@ struct ENS_DERGeneratorStateKind
   end
 end
 
-struct Optional_DynamicTestKind
+struct OptionalDynamicTestKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -776,7 +776,7 @@ struct ENS_GridConnectModeKind
   end
 end
 
-struct Optional_HealthKind
+struct OptionalHealthKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -1002,7 +1002,7 @@ struct ReadingMMXU
   end
 end
 
-struct Optional_DbPosKind
+struct OptionalDbPosKind
   include Protobuf::Message
   
   contract_of "proto3" do
@@ -1111,7 +1111,7 @@ struct SwitchControlScheduleFSCH
   end
 end
 
-struct Optional_StateKind
+struct StateKind
   include Protobuf::Message
   
   contract_of "proto3" do
