@@ -1,0 +1,9 @@
+name: crystal-openfmb-ops-protobuf
+version: 0.1.0
+
+authors:
+  - Dwayne Bradley <dwayne.bradley@mthollylab.io>
+
+crystal: 0.31.0
+
+license: Apache 2.0
