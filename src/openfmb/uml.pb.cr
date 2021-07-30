@@ -3,3 +3,5 @@ require "protobuf"
 
 require "./descriptor.pb.cr"
 
+module Uml
+  end

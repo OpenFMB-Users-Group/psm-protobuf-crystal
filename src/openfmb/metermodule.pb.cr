@@ -4,25 +4,26 @@ require "protobuf"
 require "./uml.pb.cr"
 require "./commonmodule.pb.cr"
 
-
-struct MeterReading
-  include Protobuf::Message
+module Metermodule
   
-  contract_of "proto3" do
-    optional :conducting_equipment_terminal_reading, ConductingEquipmentTerminalReading, 1
-    optional :phase_mmtn, PhaseMMTN, 2
-    optional :reading_mmtr, ReadingMMTR, 3
-    optional :reading_mmxu, ReadingMMXU, 4
+  struct MeterReading
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :conducting_equipment_terminal_reading, Commonmodule::ConductingEquipmentTerminalReading, 1
+      optional :phase_mmtn, Commonmodule::PhaseMMTN, 2
+      optional :reading_mmtr, Commonmodule::ReadingMMTR, 3
+      optional :reading_mmxu, Commonmodule::ReadingMMXU, 4
+    end
   end
-end
-
-struct MeterReadingProfile
-  include Protobuf::Message
   
-  contract_of "proto3" do
-    optional :reading_message_info, ReadingMessageInfo, 1
-    optional :ied, IED, 2
-    optional :meter, Meter, 3
-    optional :meter_reading, MeterReading, 4
+  struct MeterReadingProfile
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :reading_message_info, Commonmodule::ReadingMessageInfo, 1
+      optional :meter, Commonmodule::Meter, 2
+      optional :meter_reading, MeterReading, 3
+    end
   end
-end
+  end
