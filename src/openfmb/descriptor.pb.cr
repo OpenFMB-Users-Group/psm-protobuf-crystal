@@ -28,6 +28,7 @@ module Google
         optional :options, FileOptions, 8
         optional :source_code_info, SourceCodeInfo, 9
         optional :syntax, :string, 12
+        optional :edition, :string, 13
       end
     end
     
@@ -222,6 +223,7 @@ module Google
         optional :no_standard_descriptor_accessor, :bool, 2, default: false
         optional :deprecated, :bool, 3, default: false
         optional :map_entry, :bool, 7
+        optional :deprecated_legacy_json_field_conflicts, :bool, 11
         repeated :uninterpreted_option, UninterpretedOption, 999
       end
     end
@@ -238,14 +240,35 @@ module Google
         JSSTRING = 1
         JSNUMBER = 2
       end
+      enum OptionRetention
+        RETENTIONUNKNOWN = 0
+        RETENTIONRUNTIME = 1
+        RETENTIONSOURCE = 2
+      end
+      enum OptionTargetType
+        TARGETTYPEUNKNOWN = 0
+        TARGETTYPEFILE = 1
+        TARGETTYPEEXTENSIONRANGE = 2
+        TARGETTYPEMESSAGE = 3
+        TARGETTYPEFIELD = 4
+        TARGETTYPEONEOF = 5
+        TARGETTYPEENUM = 6
+        TARGETTYPEENUMENTRY = 7
+        TARGETTYPESERVICE = 8
+        TARGETTYPEMETHOD = 9
+      end
       
       contract_of "proto2" do
         optional :ctype, FieldOptions::CType, 1, default: FieldOptions::CType::STRING
         optional :packed, :bool, 2
         optional :jstype, FieldOptions::JSType, 6, default: FieldOptions::JSType::JSNORMAL
         optional :lazy, :bool, 5, default: false
+        optional :unverified_lazy, :bool, 15, default: false
         optional :deprecated, :bool, 3, default: false
         optional :weak, :bool, 10, default: false
+        optional :debug_redact, :bool, 16, default: false
+        optional :retention, FieldOptions::OptionRetention, 17
+        optional :target, FieldOptions::OptionTargetType, 18
         repeated :uninterpreted_option, UninterpretedOption, 999
       end
     end
@@ -264,6 +287,7 @@ module Google
       contract_of "proto2" do
         optional :allow_alias, :bool, 2
         optional :deprecated, :bool, 3, default: false
+        optional :deprecated_legacy_json_field_conflicts, :bool, 6
         repeated :uninterpreted_option, UninterpretedOption, 999
       end
     end
@@ -349,12 +373,18 @@ module Google
       
       struct Annotation
         include ::Protobuf::Message
+        enum Semantic
+          NONE = 0
+          SET = 1
+          ALIAS = 2
+        end
         
         contract_of "proto2" do
           repeated :path, :int32, 1, packed: true
           optional :source_file, :string, 2
           optional :begin, :int32, 3
           optional :end, :int32, 4
+          optional :semantic, GeneratedCodeInfo::Annotation::Semantic, 5
         end
       end
       
