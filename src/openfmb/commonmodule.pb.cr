@@ -241,6 +241,36 @@ module Commonmodule
     RecloseActionKindCycling = 2
     RecloseActionKindLockout = 3
   end
+  enum NorOpCatKind
+    NorOpCatKindUNDEFINED = 0
+    NorOpCatKindA = 1
+    NorOpCatKindB = 2
+  end
+  enum AbnOpCatKind
+    AbnOpCatKindUNDEFINED = 0
+    AbnOpCatKindI = 1
+    AbnOpCatKindII = 2
+    AbnOpCatKindIII = 3
+  end
+  enum AlrmKind
+    AlrmKindGroundFault = 0
+    AlrmKindDcOverVoltage = 1
+    AlrmKindAcDisconnectOpen = 2
+    AlrmKindDcDisconnectOpen = 3
+    AlrmKindGridDisconnect = 4
+    AlrmKindCabinetOpen = 5
+    AlrmKindManualShutdown = 6
+    AlrmKindOverTemperature = 7
+    AlrmKindFrequencyAboveLimit = 8
+    AlrmKindFrequencyUnderLimit = 9
+    AlrmKindAcVoltageAboveLimit = 10
+    AlrmKindAcVoltageUnderLimit = 11
+    AlrmKindBlownStringFuseOnInput = 12
+    AlrmKindUnderTemperature = 13
+    AlrmKindGenericMemoryOrCommunicationError = 14
+    AlrmKindHardwareTestFailure = 15
+    AlrmKindManufacturerAlarm = 16
+  end
   enum ControlModeKind
     ControlModeKindUNDEFINED = 0
     ControlModeKindAuto = 1
@@ -260,6 +290,26 @@ module Commonmodule
     DirectionModeKindBiasBidirectional = 8
     DirectionModeKindBiasCogeneration = 9
     DirectionModeKindReverseCogeneration = 10
+  end
+  enum GridConnectionStateKind
+    GridConnectionStateKindDisconnected = 0
+    GridConnectionStateKindConnected = 1
+  end
+  enum OperatingStateKind
+    OperatingStateKindUNDEFINED = 0
+    OperatingStateKindOff = 1
+    OperatingStateKindDisconnectedAndStandby = 2
+    OperatingStateKindDisconnectedAndAvailable = 3
+    OperatingStateKindDisconnectedAndAuthorized = 4
+    OperatingStateKindStartingAndSynchronizing = 5
+    OperatingStateKindConnectedAndIdle = 6
+    OperatingStateKindConnectedAndGenerating = 7
+    OperatingStateKindConnectedAndConsuming = 8
+    OperatingStateKindStopping = 9
+    OperatingStateKindDisconnectedAndBlocked = 10
+    OperatingStateKindDisconnectedAndInMaintenance = 11
+    OperatingStateKindCeasedToEnergize = 12
+    OperatingStateKindFailed = 13
   end
   enum ReactivePowerControlKind
     ReactivePowerControlKindUNDEFINED = 0
@@ -546,12 +596,38 @@ module Commonmodule
     end
   end
   
+  struct MessageInfo
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :identified_object, IdentifiedObject, 1
+      optional :message_time_stamp, Timestamp, 2
+    end
+  end
+  
+  struct CapabilityMessageInfo
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :message_info, MessageInfo, 1
+    end
+  end
+  
   struct CheckConditions
     include ::Protobuf::Message
     
     contract_of "proto3" do
       optional :interlock_check, Google::Protobuf::BoolValue, 1
       optional :synchro_check, Google::Protobuf::BoolValue, 2
+    end
+  end
+  
+  struct ClearingTime
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :seconds, :uint64, 2
+      optional :nanoseconds, :uint32, 3
     end
   end
   
@@ -710,15 +786,6 @@ module Commonmodule
     end
   end
   
-  struct MessageInfo
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :identified_object, IdentifiedObject, 1
-      optional :message_time_stamp, Timestamp, 2
-    end
-  end
-  
   struct ControlMessageInfo
     include ::Protobuf::Message
     
@@ -742,6 +809,15 @@ module Commonmodule
       optional :identified_object, IdentifiedObject, 1
       optional :mod_blk, Google::Protobuf::BoolValue, 3
       optional :reset, Google::Protobuf::BoolValue, 4
+    end
+  end
+  
+  struct CumulativeTime
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :seconds, :uint64, 2
+      optional :nanoseconds, :uint32, 3
     end
   end
   
@@ -942,6 +1018,29 @@ module Commonmodule
     end
   end
   
+  struct OperationDCTE
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :rnd_dl_tmms, ControlING, 1
+      optional :rtn_dl_tmms, ControlING, 2
+      optional :rtn_rmp_tmms, ControlING, 3
+    end
+  end
+  
+  struct EnterServiceAPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :enter_service_parameter, OperationDCTE, 1
+      optional :hz_hi_lim, :float, 2
+      optional :hz_lo_lim, :float, 3
+      optional :rtn_srv_auto, :bool, 4
+      optional :v_hi_lim, :float, 5
+      optional :v_lo_lim, :float, 6
+    end
+  end
+  
   struct ESS
     include ::Protobuf::Message
     
@@ -993,6 +1092,44 @@ module Commonmodule
     end
   end
   
+  struct OperationDHFW
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :opl_tmms_max, ClearingTime, 2
+    end
+  end
+  
+  struct OperationDLFW
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :opl_tmms_max, ClearingTime, 2
+    end
+  end
+  
+  struct HzWPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :deadband_hz_val, :float, 1
+      optional :slope_val, :float, 2
+    end
+  end
+  
+  struct HzWAPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :over_hz_w_pt, HzWPoint, 1
+      optional :over_hz_w_parameter, OperationDHFW, 2
+      optional :under_hz_w_pt, HzWPoint, 3
+      optional :under_hz_w_parameter, OperationDLFW, 4
+    end
+  end
+  
   struct StatusINS
     include ::Protobuf::Message
     
@@ -1010,6 +1147,33 @@ module Commonmodule
       optional :logical_node, LogicalNode, 1
       optional :int_in, StatusINS, 2
       optional :phase, OptionalPhaseCodeKind, 3
+    end
+  end
+  
+  struct OperationDWMX
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+    end
+  end
+  
+  struct OperationDWMN
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+    end
+  end
+  
+  struct LimitWAPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :max_lim_parameter, OperationDWMX, 1
+      optional :min_lim_parameter, OperationDWMN, 2
+      optional :w_max_spt_val, :float, 3
+      optional :w_min_spt_val, :float, 4
     end
   end
   
@@ -1041,11 +1205,87 @@ module Commonmodule
     end
   end
   
+  struct NameplateValue
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :identified_object, IdentifiedObject, 1
+      optional :model, Google::Protobuf::StringValue, 2
+      optional :sernum, Google::Protobuf::StringValue, 3
+      optional :sw_rev, Google::Protobuf::StringValue, 4
+      optional :vendor, Google::Protobuf::StringValue, 5
+    end
+  end
+  
+  struct OperationDFPF
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :p_f_ext_set, :bool, 2
+      optional :p_f_gn_tgt_mx_val, :float, 3
+    end
+  end
+  
+  struct OperationDVAR
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :var_tgt_spt, :float, 1
+    end
+  end
+  
+  struct OperationDVVR
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :opl_tmms_max, ClearingTime, 2
+      optional :v_ref, :float, 3
+      optional :v_ref_adj_ena, :bool, 4
+      optional :v_ref_tmms, ControlING, 5
+    end
+  end
+  
+  struct OperationDVWC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :opl_tmms_max, ClearingTime, 2
+    end
+  end
+  
+  struct OperationDWGC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :w_spt, :float, 1
+    end
+  end
+  
+  struct OperationDWVR
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+    end
+  end
+  
   struct OptimizationMessageInfo
     include ::Protobuf::Message
     
     contract_of "proto3" do
       optional :message_info, MessageInfo, 1
+    end
+  end
+  
+  struct PFSPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :ctl_val, :bool, 1
+      optional :p_f_parameter, OperationDFPF, 2
     end
   end
   
@@ -1238,6 +1478,7 @@ module Commonmodule
       optional :phs_a, CMV, 3
       optional :phs_b, CMV, 4
       optional :phs_c, CMV, 5
+      optional :res, CMV, 6
     end
   end
   
@@ -1256,6 +1497,66 @@ module Commonmodule
       optional :va, WYE, 9
       optional :v_ar, WYE, 10
       optional :w, WYE, 11
+    end
+  end
+  
+  struct SourceCapabilityConfiguration
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :logical_node, LogicalNode, 1
+      optional :a_max, ASG, 2
+      optional :va_max, ASG, 3
+      optional :var_max_abs, ASG, 4
+      optional :var_max_inj, ASG, 5
+      optional :v_max, ASG, 6
+      optional :v_min, ASG, 7
+      optional :v_nom, ASG, 8
+      optional :w_max, ASG, 9
+      optional :w_ovr_ext, ASG, 10
+      optional :w_ovr_ext_pf, ASG, 11
+      optional :w_und_ext, ASG, 12
+      optional :w_und_ext_pf, ASG, 13
+    end
+  end
+  
+  struct Optional_NorOpCatKind
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :value, NorOpCatKind, 1
+    end
+  end
+  
+  struct Optional_AbnOpCatKind
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :value, AbnOpCatKind, 1
+    end
+  end
+  
+  struct SourceCapabilityRatings
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :logical_node, LogicalNode, 1
+      optional :abn_op_cat_rtg, AbnOpCatKind, 2
+      optional :a_max_rtg, ASG, 3
+      optional :freq_nom_rtg, ASG, 4
+      optional :nor_op_cat_rtg, NorOpCatKind, 5
+      optional :react_suscept_rtg, ASG, 6
+      optional :va_max_rtg, ASG, 7
+      optional :var_max_abs_rtg, ASG, 8
+      optional :var_max_inj_rtg, ASG, 9
+      optional :v_max_rtg, ASG, 10
+      optional :v_min_rtg, ASG, 11
+      optional :v_nom_rtg, ASG, 12
+      optional :w_max_rtg, ASG, 13
+      optional :w_ovr_ext_rtg, ASG, 14
+      optional :w_ovr_ext_rtg_pf, ASG, 15
+      optional :w_und_ext_rtg, ASG, 16
+      optional :w_und_ext_rtg_pf, ASG, 17
     end
   end
   
@@ -1347,11 +1648,127 @@ module Commonmodule
     end
   end
   
+  struct TmHzPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :hz_val, :float, 1
+      optional :tm_val, ClearingTime, 2
+    end
+  end
+  
+  struct TmHzCSG
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      repeated :over_crv_pts, TmHzPoint, 1
+      repeated :under_crv_pts, TmHzPoint, 2
+    end
+  end
+  
+  struct TmVoltPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :tm_val, ClearingTime, 1
+      optional :volt_val, :float, 2
+    end
+  end
+  
+  struct TmVoltCSG
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      repeated :over_crv_pts, TmVoltPoint, 1
+      repeated :under_crv_pts, TmVoltPoint, 2
+    end
+  end
+  
+  struct VarSPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :var_parameter, OperationDVAR, 2
+    end
+  end
+  
+  struct VoltVarPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :var_val, :float, 1
+      optional :volt_val, :float, 2
+    end
+  end
+  
+  struct VoltVarCSG
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      repeated :crv_pts, VoltVarPoint, 1
+      optional :v_var_parameter, OperationDVVR, 2
+    end
+  end
+  
+  struct VoltWPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :volt_val, :float, 1
+      optional :w_val, :float, 2
+    end
+  end
+  
+  struct VoltWCSG
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      repeated :crv_pts, VoltWPoint, 1
+      optional :volt_w_parameter, OperationDVWC, 2
+    end
+  end
+  
   struct VSC
     include ::Protobuf::Message
     
     contract_of "proto3" do
       optional :ctl_val, :string, 1
+    end
+  end
+  
+  struct WSPC
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :mod_ena, :bool, 1
+      optional :w_parameter, OperationDWGC, 2
+    end
+  end
+  
+  struct WVarPoint
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :var_val, :float, 1
+      optional :w_val, :float, 2
+    end
+  end
+  
+  struct WVarCSG
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      repeated :crv_pts, WVarPoint, 1
+      optional :w_var_parameter, OperationDWVR, 2
+    end
+  end
+  
+  struct Optional_AlrmKind
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :value, AlrmKind, 1
     end
   end
   
@@ -1368,6 +1785,22 @@ module Commonmodule
     
     contract_of "proto3" do
       optional :value, DirectionModeKind, 1
+    end
+  end
+  
+  struct Optional_GridConnectionStateKind
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :value, GridConnectionStateKind, 1
+    end
+  end
+  
+  struct Optional_OperatingStateKind
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :value, OperatingStateKind, 1
     end
   end
   

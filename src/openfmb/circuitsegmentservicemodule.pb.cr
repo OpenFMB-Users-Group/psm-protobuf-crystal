@@ -125,7 +125,7 @@ module Circuitsegmentservicemodule
     include ::Protobuf::Message
     
     contract_of "proto3" do
-      optional :event_message_info, Commonmodule::EventMessageInfo, 1
+      optional :status_message_info, Commonmodule::StatusMessageInfo, 1
       optional :application_system, Commonmodule::ApplicationSystem, 2
       optional :circuit_segment_status, CircuitSegmentStatus, 3
     end

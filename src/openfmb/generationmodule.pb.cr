@@ -7,6 +7,70 @@ require "./commonmodule.pb.cr"
 
 module Generationmodule
   
+  struct GeneratingUnit
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :conducting_equipment, Commonmodule::ConductingEquipment, 1
+      optional :max_operating_p, Commonmodule::ActivePower, 2
+    end
+  end
+  
+  struct GenerationCapabilityConfiguration
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :source_capability_configuration, Commonmodule::SourceCapabilityConfiguration, 1
+    end
+  end
+  
+  struct GenerationCapabilityOverride
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :identified_object, Commonmodule::IdentifiedObject, 1
+      optional :generation_capability_configuration, GenerationCapabilityConfiguration, 2
+    end
+  end
+  
+  struct GenerationCapabilityOverrideProfile
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :capability_message_info, Commonmodule::CapabilityMessageInfo, 1
+      optional :generation_capability_override, GenerationCapabilityOverride, 2
+      optional :generating_unit, GeneratingUnit, 3
+    end
+  end
+  
+  struct GenerationCapabilityRatings
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :source_capability_ratings, Commonmodule::SourceCapabilityRatings, 1
+    end
+  end
+  
+  struct GenerationCapability
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :nameplate_value, Commonmodule::NameplateValue, 1
+      optional :generation_capability_ratings, GenerationCapabilityRatings, 2
+      optional :generation_capability_configuration, GenerationCapabilityConfiguration, 3
+    end
+  end
+  
+  struct GenerationCapabilityProfile
+    include ::Protobuf::Message
+    
+    contract_of "proto3" do
+      optional :capability_message_info, Commonmodule::CapabilityMessageInfo, 1
+      optional :generation_capability, GenerationCapability, 2
+      optional :generating_unit, GeneratingUnit, 3
+    end
+  end
+  
   struct GenerationPoint
     include ::Protobuf::Message
     
@@ -24,6 +88,16 @@ module Generationmodule
       optional :trans_to_islnd_on_grid_loss_enabled, Commonmodule::ControlSPC, 11
       optional :voltage_set_point_enabled, Commonmodule::ControlSPC, 12
       optional :start_time, Commonmodule::ControlTimestamp, 13
+      optional :enter_service_operation, Commonmodule::EnterServiceAPC, 14
+      optional :hz_w_operation, Commonmodule::HzWAPC, 15
+      optional :limit_w_operation, Commonmodule::LimitWAPC, 16
+      optional :p_f_operation, Commonmodule::PFSPC, 17
+      optional :tm_hz_trip_operation, Commonmodule::TmHzCSG, 18
+      optional :tm_volt_trip_operation, Commonmodule::TmVoltCSG, 19
+      optional :v_ar_operation, Commonmodule::VarSPC, 20
+      optional :volt_var_operation, Commonmodule::VoltVarCSG, 21
+      optional :volt_w_operation, Commonmodule::VoltWCSG, 22
+      optional :w_var_operation, Commonmodule::WVarCSG, 23
     end
   end
   
@@ -59,15 +133,6 @@ module Generationmodule
       optional :control_value, Commonmodule::ControlValue, 1
       optional :check, Commonmodule::CheckConditions, 2
       optional :generation_control_fscc, GenerationControlFSCC, 3
-    end
-  end
-  
-  struct GeneratingUnit
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :conducting_equipment, Commonmodule::ConductingEquipment, 1
-      optional :max_operating_p, Commonmodule::ActivePower, 2
     end
   end
   
@@ -170,6 +235,16 @@ module Generationmodule
       optional :sync_back_to_grid, Commonmodule::StatusSPS, 9
       optional :trans_to_islnd_on_grid_loss_enabled, Commonmodule::StatusSPS, 10
       optional :voltage_set_point_enabled, Commonmodule::StatusSPS, 11
+      optional :enter_service_operation, Commonmodule::EnterServiceAPC, 12
+      optional :hz_w_operation, Commonmodule::HzWAPC, 13
+      optional :limit_w_operation, Commonmodule::LimitWAPC, 14
+      optional :p_f_operation, Commonmodule::PFSPC, 15
+      optional :tm_hz_trip_operation, Commonmodule::TmHzCSG, 16
+      optional :tm_volt_trip_operation, Commonmodule::TmVoltCSG, 17
+      optional :v_ar_operation, Commonmodule::VarSPC, 18
+      optional :volt_var_operation, Commonmodule::VoltVarCSG, 19
+      optional :volt_w_operation, Commonmodule::VoltWCSG, 20
+      optional :w_var_operation, Commonmodule::WVarCSG, 21
     end
   end
   
@@ -183,6 +258,10 @@ module Generationmodule
       optional :emg_stop, Commonmodule::StatusSPS, 4
       optional :gn_syn_st, Commonmodule::StatusSPS, 5
       optional :point_status, GenerationPointStatus, 6
+      optional :alrm, Commonmodule::OptionalAlrmKind, 7
+      optional :grid_connection_state, Commonmodule::OptionalGridConnectionStateKind, 8
+      optional :man_alrm_info, Google::Protobuf::StringValue, 9
+      optional :operating_state, Commonmodule::OptionalOperatingStateKind, 10
     end
   end
   

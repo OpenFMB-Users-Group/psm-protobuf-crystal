@@ -59,7 +59,7 @@ module Interconnectionmodule
     end
   end
   
-  struct PlannedInterconnectionScheduleProfile
+  struct InterconnectionPlannedScheduleProfile
     include ::Protobuf::Message
     
     contract_of "proto3" do
@@ -71,7 +71,7 @@ module Interconnectionmodule
     end
   end
   
-  struct RequestedInterconnectionScheduleProfile
+  struct InterconnectionRequestedScheduleProfile
     include ::Protobuf::Message
     
     contract_of "proto3" do
