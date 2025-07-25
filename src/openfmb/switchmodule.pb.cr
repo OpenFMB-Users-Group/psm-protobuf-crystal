@@ -82,6 +82,7 @@ module Switchmodule
       optional :phase_mmtn, Commonmodule::PhaseMMTN, 3
       optional :reading_mmtr, Commonmodule::ReadingMMTR, 4
       optional :reading_mmxu, Commonmodule::ReadingMMXU, 5
+      optional :reading_mmdc, Commonmodule::ReadingMMDC, 6
     end
   end
   

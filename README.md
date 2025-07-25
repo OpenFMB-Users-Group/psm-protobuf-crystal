@@ -12,8 +12,8 @@ dependencies:
     github: jeromegn/protobuf.cr
     version: ~> 2.1.2
   openfmb:
-    gitlab: openfmb/psm/ops/protobuf/crystal-openfmb-ops-protobuf
-    version: ~> 1.0.0
+    github: OpenFMB-Users-Group/psm-protobuf-crystal
+    version: ~> 2.2.0
 ```
 
 ## Using

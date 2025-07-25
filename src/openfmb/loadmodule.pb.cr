@@ -123,6 +123,7 @@ module Loadmodule
       optional :phase_mmtn, Commonmodule::PhaseMMTN, 2
       optional :reading_mmtr, Commonmodule::ReadingMMTR, 3
       optional :reading_mmxu, Commonmodule::ReadingMMXU, 4
+      optional :reading_mmdc, Commonmodule::ReadingMMDC, 5
     end
   end
   

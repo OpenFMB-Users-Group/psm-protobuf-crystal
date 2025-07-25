@@ -71,108 +71,17 @@ module Essmodule
     end
   end
   
-  struct FrequencyRegulation
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :frequency_dead_band_minus, Google::Protobuf::FloatValue, 1
-      optional :frequency_dead_band_plus, Google::Protobuf::FloatValue, 2
-      optional :frequency_regulation_ctl, Google::Protobuf::BoolValue, 3
-      optional :frequency_set_point, Google::Protobuf::FloatValue, 4
-      optional :grid_frequency_stable_band_minus, Google::Protobuf::FloatValue, 5
-      optional :grid_frequency_stable_band_plus, Google::Protobuf::FloatValue, 6
-      optional :over_frequency_droop, Google::Protobuf::FloatValue, 7
-      optional :under_frequency_droop, Google::Protobuf::FloatValue, 8
-    end
-  end
-  
-  struct PeakShaving
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :base_shaving_limit, Google::Protobuf::FloatValue, 1
-      optional :peak_shaving_ctl, Google::Protobuf::BoolValue, 2
-      optional :peak_shaving_limit, Google::Protobuf::FloatValue, 3
-      optional :soc_management_allowed_high_limit, Google::Protobuf::FloatValue, 4
-      optional :soc_management_allowed_low_limit, Google::Protobuf::FloatValue, 5
-    end
-  end
-  
-  struct SocLimit
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :soc_high_limit, Google::Protobuf::FloatValue, 1
-      optional :soc_high_limit_hysteresis, Google::Protobuf::FloatValue, 2
-      optional :soc_limit_ctl, Google::Protobuf::BoolValue, 3
-      optional :soc_low_limit, Google::Protobuf::FloatValue, 4
-      optional :soc_low_limit_hysteresis, Google::Protobuf::FloatValue, 5
-    end
-  end
-  
-  struct SOCManagement
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :soc_dead_band_minus, Google::Protobuf::FloatValue, 1
-      optional :soc_dead_band_plus, Google::Protobuf::FloatValue, 2
-      optional :soc_management_ctl, Google::Protobuf::BoolValue, 3
-      optional :soc_power_set_point, Google::Protobuf::FloatValue, 4
-      optional :soc_set_point, Google::Protobuf::FloatValue, 5
-    end
-  end
-  
-  struct VoltageRegulation
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :over_voltage_droop, Google::Protobuf::FloatValue, 1
-      optional :under_voltage_droop, Google::Protobuf::FloatValue, 2
-      optional :voltage_dead_band_minus, Google::Protobuf::FloatValue, 3
-      optional :voltage_dead_band_plus, Google::Protobuf::FloatValue, 4
-      optional :voltage_set_point, Google::Protobuf::FloatValue, 5
-    end
-  end
-  
-  struct VoltageDroop
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :voltage_droop_ctl, Google::Protobuf::BoolValue, 1
-      optional :voltage_regulation, VoltageRegulation, 2
-    end
-  end
-  
-  struct VoltagePI
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :voltage_pi_ctl, Google::Protobuf::BoolValue, 1
-      optional :voltage_regulation, VoltageRegulation, 2
-    end
-  end
-  
-  struct CapacityFirming
-    include ::Protobuf::Message
-    
-    contract_of "proto3" do
-      optional :capacity_firming_ctl, Google::Protobuf::BoolValue, 1
-      optional :limit_negative_dp_dt, Google::Protobuf::FloatValue, 2
-      optional :limit_positive_dp_dt, Google::Protobuf::FloatValue, 3
-    end
-  end
-  
   struct ESSFunction
     include ::Protobuf::Message
     
     contract_of "proto3" do
-      optional :capacity_firming, CapacityFirming, 1
-      optional :frequency_regulation, FrequencyRegulation, 2
-      optional :peak_shaving, PeakShaving, 3
-      optional :soc_limit, SocLimit, 4
-      optional :soc_management, SOCManagement, 5
-      optional :voltage_droop, VoltageDroop, 6
-      optional :voltage_pi, VoltagePI, 7
+      optional :capacity_firming, Commonmodule::CapacityFirming, 1
+      optional :frequency_regulation, Commonmodule::FrequencyRegulation, 2
+      optional :peak_shaving, Commonmodule::PeakShaving, 3
+      optional :soc_limit, Commonmodule::SocLimit, 4
+      optional :soc_management, Commonmodule::SOCManagement, 5
+      optional :voltage_droop, Commonmodule::VoltageDroop, 6
+      optional :voltage_pi, Commonmodule::VoltagePI, 7
     end
   end
   
@@ -338,7 +247,8 @@ module Essmodule
       optional :dynamic_test, Commonmodule::ENSDynamicTestKind, 3
       optional :emg_stop, Commonmodule::StatusSPS, 4
       optional :gn_syn_st, Commonmodule::StatusSPS, 5
-      optional :point_status, ESSPointStatus, 6
+      optional :alrm, Commonmodule::OptionalAlrmKind, 6
+      optional :point_status, ESSPointStatus, 7
     end
   end
   
@@ -378,6 +288,7 @@ module Essmodule
       optional :phase_mmtn, Commonmodule::PhaseMMTN, 2
       optional :reading_mmtr, Commonmodule::ReadingMMTR, 3
       optional :reading_mmxu, Commonmodule::ReadingMMXU, 4
+      optional :reading_mmdc, Commonmodule::ReadingMMDC, 5
     end
   end
   

@@ -1,9 +1,9 @@
 name: openfmb
-version: 0.1.0
+version: 2.2.0
 
 authors:
-  - Dwayne Bradley <dwayne.bradley@mthollylab.io>
+  - openfmb Users Group-Owen
 
-crystal: 0.31.0
+crystal: 1.17.1
 
 license: Apache 2.0

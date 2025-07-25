@@ -144,6 +144,8 @@ module Regulatormodule
       optional :vol_lmt_lo, Commonmodule::PhaseSPS, 17
       optional :vol_spt, Commonmodule::PhaseAPC, 18
       optional :voltage_set_point_enabled, Commonmodule::StatusSPS, 19
+      optional :dir_mod, Commonmodule::OptionalDirectionModeKind, 20
+      optional :vol_lmt_mode, Commonmodule::OptionalVoltLimitModeKind, 21
     end
   end
   
@@ -185,6 +187,7 @@ module Regulatormodule
       optional :reading_mmtr, Commonmodule::ReadingMMTR, 3
       optional :reading_mmxu, Commonmodule::ReadingMMXU, 4
       optional :secondary_reading_mmxu, Commonmodule::ReadingMMXU, 5
+      optional :reading_mmdc, Commonmodule::ReadingMMDC, 6
     end
   end
   

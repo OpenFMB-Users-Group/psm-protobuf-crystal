@@ -165,6 +165,7 @@ module Capbankmodule
       optional :reading_mmtr, Commonmodule::ReadingMMTR, 3
       optional :reading_mmxu, Commonmodule::ReadingMMXU, 4
       optional :secondary_reading_mmxu, Commonmodule::ReadingMMXU, 5
+      optional :reading_mmdc, Commonmodule::ReadingMMDC, 6
     end
   end
   

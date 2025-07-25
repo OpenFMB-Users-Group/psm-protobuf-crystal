@@ -7,12 +7,19 @@ require "./commonmodule.pb.cr"
 
 module Circuitsegmentservicemodule
   enum CircuitSegmentServiceModeKind
+    UNDEFINED = 0
     CircuitSegmentServiceModeKindUNDEFINED = 0
+    NONE = 1
     CircuitSegmentServiceModeKindNone = 1
+    AUTO = 2
     CircuitSegmentServiceModeKindAuto = 2
+    MANUAL = 3
     CircuitSegmentServiceModeKindManual = 3
+    NETZERO = 4
     CircuitSegmentServiceModeKindNetzero = 4
+    START = 5
     CircuitSegmentServiceModeKindStart = 5
+    STOP = 6
     CircuitSegmentServiceModeKindStop = 6
   end
   
